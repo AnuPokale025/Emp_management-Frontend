@@ -9,6 +9,7 @@ export default function EmployeeDashboard() {
   const router = useRouter();
   const [user, setUser] = useState(null);
   const [employee, setEmployee] = useState(null);
+  
 
   useEffect(() => {
     async function load() {
