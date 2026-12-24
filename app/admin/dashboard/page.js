@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import API from "../../lib/api";
 import Sidebar from "../../components/Sidebar";
 import Navbar from "../../components/Navbar";
+import EmployeeStatusChart from "../../components/EmployeeStatusChart";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -50,7 +51,10 @@ export default function AdminDashboard() {
               ))}
             </div>}
         </main>
+        <EmployeeStatusChart />
       </div>
+      
     </div>
+    
   );
 }

@@ -6,11 +6,12 @@ const links = [
   { href: "/admin/dashboard", label: "Dashboard" },
   { href: "/employees", label: "Employees" },
   { href: "/employees/add", label: "Add employee" },
+  { href: "/admin/reports", label: " Reports" },
 ];
 
 export default function Sidebar({ role = "admin" }) {
   const pathname = usePathname();
-  const items = role === "admin" ? links : [{ href: "/employee/dashboard", label: "My dashboard" }];
+  const items = role === "admin" ? links : [{ href: "/employee/dashboard", label: "My dashboard" },{ href: "/employee/reports", label: "My reports" }];
 
   return (
     <aside className="w-full shrink-0 bg-slate-900 p-5 text-white md:min-h-screen md:w-64">

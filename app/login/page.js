@@ -31,10 +31,12 @@ export default function LoginPage() {
         {error && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <label className="mb-2 block text-sm font-medium">Email</label>
         <input type="email" required value={form.email}
+        placeholder="Enter Email"
           onChange={e => setForm({ ...form, email: e.target.value })}
           className="mb-4 w-full rounded-lg border px-3 py-3 outline-none focus:border-blue-500" />
         <label className="mb-2 block text-sm font-medium">Password</label>
         <input type="password" required value={form.password}
+        placeholder="Enter Password"
           onChange={e => setForm({ ...form, password: e.target.value })}
           className="mb-6 w-full rounded-lg border px-3 py-3 outline-none focus:border-blue-500" />
         <button disabled={loading} className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
