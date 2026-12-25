@@ -39,7 +39,7 @@ export default function EmployeeDashboard() {
       <Sidebar role="employee" />
       <div className="min-w-0 flex-1">
         <Navbar user={user} />
-        <main className="p-6">
+        <main className="p-6 pb-24 md:pb-6">
           <h2 className="mb-2 text-2xl font-bold">My dashboard</h2>
           <p className="mb-6 text-slate-500">Your employee information.</p>
           {!employee ? <p>Loading profile...</p> :

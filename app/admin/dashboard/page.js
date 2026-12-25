@@ -38,7 +38,7 @@ export default function AdminDashboard() {
       <Sidebar role="admin" />
       <div className="min-w-0 flex-1">
         <Navbar user={user} />
-        <main className="p-6">
+        <main className="p-6 pb-24 md:pb-6">
           <h2 className="mb-2 text-2xl font-bold">Admin dashboard</h2>
           <p className="mb-6 text-slate-500">Overview of your organization.</p>
           {!stats ? <p>Loading dashboard...</p> :

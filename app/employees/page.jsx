@@ -57,7 +57,7 @@ export default function EmployeesPage() {
       <Sidebar role="admin" />
       <div className="min-w-0 flex-1">
         <Navbar user={user} />
-        <main className="p-6">
+        <main className="p-6 pb-24 md:pb-6">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div><h2 className="text-2xl font-bold">Employees</h2><p className="text-sm text-slate-500">Manage employee accounts.</p></div>
             <Link href="/employees/add" className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">+ Add employee</Link>

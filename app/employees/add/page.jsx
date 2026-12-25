@@ -60,7 +60,7 @@ export default function AddEmployeePage() {
       <Sidebar role="admin" />
       <div className="min-w-0 flex-1">
         <Navbar user={user} />
-        <main className="p-6">
+        <main className="p-6 pb-24 md:pb-6">
           <Link href="/employees" className="text-sm text-blue-600 hover:underline">← Back to employees</Link>
           <h2 className="my-4 text-2xl font-bold">Add employee</h2>
           <form onSubmit={submit} className="max-w-3xl rounded-xl border bg-white p-6 shadow-sm">

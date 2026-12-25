@@ -13,7 +13,8 @@ export default function EmployeeReports() {
         subject: "",
         category: "Technical Issue",
         description: "",
-        priority: "medium"
+        priority: "medium",
+        date: ""
     });
 
     const [reports, setReports] = useState([]);
@@ -26,6 +27,13 @@ export default function EmployeeReports() {
             console.log(error);
         }
     };
+
+    useEffect(() => {
+        setForm(current => ({
+            ...current,
+            date: new Date().toISOString().split("T")[0]
+        }));
+    }, []);
 
     useEffect(() => {
         async function init() {
@@ -62,7 +70,8 @@ export default function EmployeeReports() {
                 subject: "",
                 category: "Technical Issue",
                 description: "",
-                priority: "medium"
+                priority: "medium",
+                date: ""
             });
 
             fetchReports();
@@ -80,92 +89,103 @@ export default function EmployeeReports() {
             <Sidebar role="employee" />
             <div className="min-w-0 flex-1">
                 <Navbar user={user} />
-                <main className="p-6">
-            <h1 className="text-2xl font-bold mb-5">
-                Report an Issue
-            </h1>
+                <main className="p-6 pb-24 md:pb-6">
+                    <h1 className="text-2xl font-bold mb-5">
+                        Report an Issue
+                    </h1>
 
-            <form
-                onSubmit={handleSubmit}
-                className="max-w-xl space-y-4"
-            >
-                <input
-                    name="subject"
-                    placeholder="Enter subject"
-                    value={form.subject}
-                    onChange={handleChange}
-                    required
-                    className="w-full border p-3 rounded"
-                />
+                    <form
+                        onSubmit={handleSubmit}
+                        className="max-w-xl space-y-4"
+                    >
+                        <input
+                            name="subject"
+                            placeholder="Enter subject"
+                            value={form.subject}
+                            onChange={handleChange}
+                            required
+                            className="w-full border p-3 rounded"
+                        />
 
-                <select
-                    name="category"
-                    value={form.category}
-                    onChange={handleChange}
-                    className="w-full border p-3 rounded"
-                >
-                    <option>Technical Issue</option>
-                    <option>Salary</option>
-                    <option>Attendance</option>
-                    <option>Leave</option>
-                    <option>Work Environment</option>
-                    <option>Other</option>
-                </select>
+                        <select
+                            name="category"
+                            value={form.category}
+                            onChange={handleChange}
+                            className="w-full border p-3 rounded"
+                        >
+                            <option>Technical Issue</option>
+                            <option>Salary</option>
+                            <option>Attendance</option>
+                            <option>Leave</option>
+                            <option>Work Environment</option>
+                            <option>Other</option>
+                        </select>
 
-                <select
-                    name="priority"
-                    value={form.priority}
-                    onChange={handleChange}
-                    className="w-full border p-3 rounded"
-                >
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
+                        <select
+                            name="priority"
+                            value={form.priority}
+                            onChange={handleChange}
+                            className="w-full border p-3 rounded"
+                        >
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <input
+                            type="date"
+                            name="date"
+                            value={form.date}
+                            onChange={handleChange}
+                            required
+                            className="w-full border p-3 rounded"
+                        />
 
-                <textarea
-                    name="description"
-                    placeholder="Describe your issue"
-                    value={form.description}
-                    onChange={handleChange}
-                    required
-                    className="w-full border p-3 rounded"
-                    rows="5"
-                />
+                        <textarea
+                            name="description"
+                            placeholder="Describe your issue"
+                            value={form.description}
+                            onChange={handleChange}
+                            required
+                            className="w-full border p-3 rounded"
+                            rows="5"
+                        />
 
-                <button
-                    type="submit"
-                    className="bg-blue-600 text-white px-6 py-3 rounded"
-                >
-                    Submit Report
-                </button>
-            </form>
+                        <button
+                            type="submit"
+                            className="bg-blue-600 text-white px-6 py-3 rounded"
+                        >
+                            Submit Report
+                        </button>
+                    </form>
 
-            <h2 className="text-xl font-bold mt-10 mb-4">
-                My Reports
-            </h2>
+                    <h2 className="text-xl font-bold mt-10 mb-4">
+                        My Reports
+                    </h2>
 
-            {reports.map((report) => (
-                <div
-                    key={report.id}
-                    className="border p-4 rounded mb-3"
-                >
-                    <h3 className="font-bold">
-                        {report.subject}
-                    </h3>
+                    {reports.map((report) => (
+                        <div
+                            key={report.id}
+                            className="border p-4 rounded mb-3"
+                        >
+                            <h3 className="font-bold">
+                                {report.subject}
+                            </h3>
 
-                    <p>{report.description}</p>
+                            <p>{report.description}</p>
 
-                    <p>
-                        Status: {report.status}
-                    </p>
+                            <p>
+                                Status: {report.status}
+                            </p>
+                             <p>
+                                Status: {report.date}
+                            </p>
 
-                    <p>
-                        Admin Response:{" "}
-                        {report.admin_response || "Waiting for admin"}
-                    </p>
-                </div>
-            ))}
+                            <p>
+                                Admin Response:{" "}
+                                {report.admin_response || "Waiting for admin"}
+                            </p>
+                        </div>
+                    ))}
                 </main>
             </div>
         </div>

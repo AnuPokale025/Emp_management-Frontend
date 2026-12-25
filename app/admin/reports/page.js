@@ -59,7 +59,7 @@ export default function AdminReports() {
             <Sidebar role="admin" />
             <div className="min-w-0 flex-1">
                 <Navbar user={user} />
-                <main className="p-6">
+                <main className="p-6 pb-24 md:pb-6">
                     <h1 className="text-2xl font-bold mb-6">
                         Employee Reports
                     </h1>
@@ -140,6 +140,9 @@ function ReportCard({ report, onUpdate }) {
 
             <p>
                 Current Status: {report.status}
+            </p>
+            <p>
+                Current Status: {report.date}
             </p>
 
             <select
